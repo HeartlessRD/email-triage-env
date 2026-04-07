@@ -9,4 +9,4 @@ COPY . .
 
 EXPOSE 7860
 
-CMD ["python", "module-6/run_server.py"]
+CMD ["python", "run_server.py"]
