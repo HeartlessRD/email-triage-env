@@ -1,0 +1,10 @@
+name: email-triage-env
+version: "1.0"
+description: "Email triage RL environment"
+tasks:
+  - name: easy
+    description: "Classify emails into correct categories"
+  - name: medium
+    description: "Route emails to correct teams with priority"
+  - name: hard
+    description: "Manage email queue within SLA constraints"

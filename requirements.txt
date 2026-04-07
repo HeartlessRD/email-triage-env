@@ -1,0 +1,55 @@
+fastapi
+uvicorn[standard]
+pydantic
+openenv-core>=0.2.2
+openai>=1.0.0
+
+
+
+
+
+
+
+
+
+so how is this project of hackathon level because he is working only in given system what he goona learn from it because rl model means seomthign learns every single time
+
+✅ Great question — let me clarify the hackathon scope
+You're right to question this. Here's the key distinction:
+
+Your project is NOT training an RL agent.
+Your project is building an RL environment for agents to learn from.
+
+What you built:
+✅ A simulation of email triage (the task/environment)
+✅ Typed models + OpenEnv API
+✅ 3 graded tasks with deterministic graders
+✅ Dense reward signals
+✅ Baseline script showing how agents interact
+What judges will do:
+Take your environment
+Plug in their own RL agents (GPT-4, RL policies, etc.)
+Run agents against your environment
+Measure how well agents learn and perform
+Score your environment on:
+Real-world utility (30%)
+Task/grader quality (25%)
+Environment design (20%)
+Code quality (15%)
+Creativity (10%)
+The learning happens here:
+You provide the learning playground; they provide the learner.
+
+Hackathon requirements met:
+✅ Real-world task (email triage)
+✅ 3 tasks with graders
+✅ Dense rewards
+✅ OpenEnv spec compliant
+✅ Docker + HF Spaces ready
+✅ Baseline reproducible
+
+This is hackathon-level because judges will evaluate your environment's quality, not your agent's training.
+
+Clear?
+
+Claude Haiku 4.5 • 1x
