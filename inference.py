@@ -17,6 +17,7 @@ API_BASE_URL = os.getenv("API_BASE_URL", "<your-active-base-url>")
 MODEL_NAME = os.getenv("MODEL_NAME", "<your-active-model>")
 HF_TOKEN = os.getenv("HF_TOKEN")
 LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")  # Optional when using from_docker_image()
+OPENENV_BASE_URL = os.getenv("OPENENV_BASE_URL", "http://localhost:7860")
 
 client_kwargs = {"base_url": API_BASE_URL}
 if HF_TOKEN is not None:
@@ -137,7 +138,7 @@ def rule_based_policy(observation) -> EmailAction:
 
 def run_task(task: str):
     print("START")
-    env = EmailTriageEnv(base_url="http://localhost:8002").sync()
+    env = EmailTriageEnv(base_url=OPENENV_BASE_URL).sync()
     result = env.reset(task=task, seed=42)
     actions = []
     while not result.done:
