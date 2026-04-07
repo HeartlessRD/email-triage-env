@@ -1,15 +1,28 @@
 import argparse
+import json
 import os
-from typing import List
-import openai
+import sys
+from pathlib import Path
+from openai import OpenAI
+
+ROOT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT_DIR / "module-6"))
 
 from models import EmailAction
 from client import EmailTriageEnv
 from grades import grade_task_easy, grade_task_medium, grade_task_hard
 
 
-# Set up OpenAI client
-openai_client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+API_BASE_URL = os.getenv("API_BASE_URL", "<your-active-base-url>")
+MODEL_NAME = os.getenv("MODEL_NAME", "<your-active-model>")
+HF_TOKEN = os.getenv("HF_TOKEN")
+LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")  # Optional when using from_docker_image()
+
+client_kwargs = {"base_url": API_BASE_URL}
+if HF_TOKEN is not None:
+    client_kwargs["api_key"] = HF_TOKEN
+
+openai_client = OpenAI(**client_kwargs)
 
 
 def gpt_policy(observation) -> EmailAction:
@@ -47,7 +60,7 @@ Respond with a JSON object like:
 """
     try:
         response = openai_client.chat.completions.create(
-            model="gpt-4o",
+            model=MODEL_NAME,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=200,
             temperature=0.5
@@ -123,6 +136,7 @@ def rule_based_policy(observation) -> EmailAction:
 
 
 def run_task(task: str):
+    print("START")
     env = EmailTriageEnv(base_url="http://localhost:8002").sync()
     result = env.reset(task=task, seed=42)
     actions = []
@@ -130,7 +144,7 @@ def run_task(task: str):
         action = gpt_policy(result.observation)
         actions.append(action)
         result = env.step(action)
-        print(f"Step {len(actions)}: {action.action_type} -> Reward: {result.reward}")
+        print(f"STEP {len(actions)}: {action.action_type} -> Reward: {result.reward}")
     state = env.state()
     if task == "easy":
         score = grade_task_easy(actions, state)
@@ -138,6 +152,7 @@ def run_task(task: str):
         score = grade_task_medium(actions, state)
     else:
         score = grade_task_hard(actions, state)
+    print("END")
     print(f"{task.capitalize()} Score: {score:.2f}")
     env.close()
 
