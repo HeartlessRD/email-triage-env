@@ -1,53 +1,40 @@
-# Building RL Environments with OpenEnv
+---
+title: Email Triage Environment
+emoji: 🤖
+sdk: docker
+pinned: false
+---
 
-A hands-on course for ML engineers, researchers, and hobbyists who want to use and build RL environments for LLM training.
+# Email Triage Environment
 
-**5 modules · ~45-60 min each · Markdown + Jupyter notebooks**
+An OpenEnv RL environment for email triage tasks.
 
-## Prerequisites
+## Tasks
+- **Easy**: Classify emails into correct categories (label + urgency)
+- **Medium**: Route emails to correct teams with priority
+- **Hard**: Manage email queue within SLA constraints
 
-- Basic Python
-- Familiarity with the Hugging Face ecosystem
-- No RL experience required
+## API Endpoints
+- `GET /`: Health check
+- `POST /reset`: Reset environment with task and seed
+- `POST /step`: Take action and get next observation
+- `GET /state`: Get current state
 
-## How to Use This Course
+## Usage
+```python
+import requests
 
-Each module has two parts:
-1. **README.md** — Concepts, architecture, context. Read this first.
-2. **notebook.ipynb** — Hands-on code. Open in Google Colab and run top-to-bottom.
+# Reset
+resp = requests.post("https://rd10dhiman-email-triage-env.hf.space/reset", json={"task": "easy", "seed": 42})
+print(resp.json())
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
-
-## Modules
-
-| # | Module | What You'll Learn | Notebook |
-|---|--------|-------------------|----------|
-| 1 | [Why OpenEnv?](module-1/README.md) | The RL loop, why Gym falls short, OpenEnv architecture | [Open →](module-1/notebook.ipynb) |
-| 2 | [Using Existing Environments](module-2/README.md) | Environment Hub, type-safe models, policies, competition | [Open →](module-2/notebook.ipynb) |
-| 3 | [Deploying Environments](module-3/README.md) | Local dev, Docker, HF Spaces, `openenv push` | [Open →](module-3/notebook.ipynb) |
-| 4 | [Building Your Own Environment](module-4/README.md) | The 3-component pattern, scaffold → deploy | [Open →](module-4/notebook.ipynb) |
-| 6 | [Email Triage + Follow-up Workflow](module-6/README.md) | AI agent triages customer emails, classifies, routes, handles follow-ups | [Open →](module-6/baseline.py) |
-
-## Quick Start
-
-```bash
-# Install OpenEnv core
-pip install openenv-core
-
-# Clone the OpenEnv repo to get typed environment clients
-git clone https://github.com/meta-pytorch/OpenEnv.git
+# Step
+action = {"action_type": "classify", "label": "query", "urgency": "low", "team": "support"}
+resp = requests.post("https://rd10dhiman-email-triage-env.hf.space/step", json=action)
+print(resp.json())
 ```
 
-```python
-import sys, os
-repo = os.path.abspath('OpenEnv')
-sys.path.insert(0, repo)
-sys.path.insert(0, os.path.join(repo, 'src'))
-
-# Echo environment — uses MCP tool-calling interface
-from envs.echo_env import EchoEnv
-
-with EchoEnv(base_url="https://openenv-echo-env.hf.space").sync() as env:
+Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
     env.reset()
     response = env.call_tool("echo_message", message="Hello, OpenEnv!")
     print(response)  # Hello, OpenEnv!
