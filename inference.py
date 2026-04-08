@@ -5,9 +5,7 @@ import sys
 from pathlib import Path
 from openai import OpenAI
 
-ROOT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT_DIR / "module-6"))
-
+# All files are now in the same directory, no need for module-6 path
 from models import EmailAction
 from client import EmailTriageEnv
 from grades import grade_task_easy, grade_task_medium, grade_task_hard

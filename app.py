@@ -31,5 +31,5 @@ def step(action: ActionModel):
 
 @app.get("/state")
 def get_state():
-    state = env.state()
+    state = env.state
     return state.dict()
